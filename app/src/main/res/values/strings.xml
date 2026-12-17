@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Aetheria Online</string>
+    <string name="title_aetheria_en">AETHERIA ONLINE</string>
+    <string name="title_aetheria_th">เอเธอเรีย ออนไลน์</string>
+    <string name="sign_in_with_google">เข้าสู่ระบบด้วย Google</string>
+    <string name="auth_emblem_desc">ตราสัญลักษณ์ Aetheria Online</string>
+    <string name="auth_cloud_sync_desc">บันทึกตัวละคร เลเวล เผ่าพันธุ์ อาชีพ และคลังอาวุธของคุณบนคลาวด์อัตโนมัติ</string>
+    <string name="auth_footer_note">ใช้บัญชี Google เพื่อเชื่อมโยงข้อมูลการผจญภัยข้ามอุปกรณ์อย่างปลอดภัย</string>
+    <string name="sign_out_label">ออกจากระบบ</string>
+    <string name="char_name_label">ชื่อตัวละคร (เว้นว่าง = ผู้กล้าเอเธอร์)</string>
+    <string name="char_name_placeholder">เช่น ผู้กล้าเอเธอร์...</string>
+    <string name="btn_roll_new">🎲 สุ่มเผ่าพันธุ์ &amp; เริ่มผจญภัยใหม่</string>
+    <string name="btn_view_rates">📜 ดูเรทและรายชื่อ 24 เผ่าพันธุ์</string>
+    <string name="btn_continue_save">▶️ เล่นต่อจากเซฟเดิม</string>
+</resources>

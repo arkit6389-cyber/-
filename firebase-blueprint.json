@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "CharacterSave": {
+      "title": "CharacterSave",
+      "description": "Persistent RPG hero save state for Aetheria Online including race, level, 15 stats, classes, quest progress, position, and weapon inventory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent user document."
+        },
+        "name": {
+          "type": "string",
+          "description": "Character display name (1 to 20 characters)."
+        },
+        "secretMode": {
+          "type": "boolean",
+          "description": "Whether secret sandbox mode is enabled."
+        },
+        "raceId": {
+          "type": "string",
+          "description": "Selected or rolled race identifier."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current character level (>= 1)."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Current experience points."
+        },
+        "nextXp": {
+          "type": "integer",
+          "description": "Experience points required for next level."
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Gold currency balance."
+        },
+        "sp": {
+          "type": "integer",
+          "description": "Unspent stat allocation points."
+        },
+        "hp": {
+          "type": "integer",
+          "description": "Current hit points."
+        },
+        "mp": {
+          "type": "integer",
+          "description": "Current mana points."
+        },
+        "pots": {
+          "type": "integer",
+          "description": "Health potion count."
+        },
+        "pClass": {
+          "type": "string",
+          "description": "Primary class identifier or empty string when Novice."
+        },
+        "sClass": {
+          "type": "string",
+          "description": "Secondary class identifier or empty string when uncombined."
+        },
+        "qIdx": {
+          "type": "integer",
+          "description": "Current zone quest index (0..15)."
+        },
+        "qProg": {
+          "type": "integer",
+          "description": "Kills completed toward current zone quest."
+        },
+        "x": {
+          "type": "number",
+          "description": "World X coordinate (0..12000)."
+        },
+        "y": {
+          "type": "number",
+          "description": "World Y coordinate (0..12000)."
+        },
+        "alloc": {
+          "type": "object",
+          "description": "Map of 15 allocated stat points."
+        },
+        "base": {
+          "type": "object",
+          "description": "Map of 15 base racial/starting stat values."
+        },
+        "equippedWeaponId": {
+          "type": "string",
+          "description": "ID of the currently equipped weapon."
+        },
+        "bag": {
+          "type": "array",
+          "description": "Owned weapons in inventory (up to 24 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of character creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last save (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "secretMode",
+        "raceId",
+        "level",
+        "xp",
+        "nextXp",
+        "gold",
+        "sp",
+        "hp",
+        "mp",
+        "pots",
+        "pClass",
+        "sClass",
+        "qIdx",
+        "qProg",
+        "x",
+        "y",
+        "alloc",
+        "base",
+        "equippedWeaponId",
+        "bag",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/characters/{characterId}": {
+      "schema": {
+        "$ref": "#/entities/CharacterSave"
+      },
+      "description": "Per-user RPG character save documents isolated by authenticated userId."
+    }
+  }
+}

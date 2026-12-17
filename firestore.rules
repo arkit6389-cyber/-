@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasValidStatKeys(statMap) {
+      return statMap is map &&
+        statMap.keys().hasOnly([
+          'patk', 'matk', 'critDmg', 'critRate', 'defIgnore',
+          'acc', 'defPatk', 'defMatk', 'dmgRed', 'critRes',
+          'eva', 'hp', 'mp', 'absorbHp', 'recRate'
+        ]);
+    }
+
+    function isValidCharacter(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 20 &&
+        data.secretMode is bool &&
+        data.raceId is string && data.raceId.size() >= 1 && data.raceId.size() <= 20 &&
+        data.level is int && data.level >= 1 && data.level <= 9999 &&
+        data.xp is int && data.xp >= 0 &&
+        data.nextXp is int && data.nextXp >= 1 &&
+        data.gold is int && data.gold >= 0 &&
+        data.sp is int && data.sp >= 0 &&
+        data.hp is int && data.hp >= 0 &&
+        data.mp is int && data.mp >= 0 &&
+        data.pots is int && data.pots >= 0 && data.pots <= 9999 &&
+        data.pClass is string && data.pClass.size() <= 32 &&
+        data.sClass is string && data.sClass.size() <= 32 &&
+        data.qIdx is int && data.qIdx >= 0 && data.qIdx <= 15 &&
+        data.qProg is int && data.qProg >= 0 && data.qProg <= 10 &&
+        data.x is number && data.x >= 0 && data.x <= 12000 &&
+        data.y is number && data.y >= 0 && data.y <= 12000 &&
+        hasValidStatKeys(data.alloc) &&
+        hasValidStatKeys(data.base) &&
+        data.equippedWeaponId is string && data.equippedWeaponId.size() <= 64 &&
+        data.bag is list && data.bag.size() <= 24 &&
+        (data.bag.size() == 0 || data.bag[0] is map);
+    }
+
+    match /users/{userId}/characters/{characterId} {
+      allow get: if isOwner(userId) && isValidId(characterId);
+      allow list: if isOwner(userId);
+      allow delete: if isOwner(userId) && isValidId(characterId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(characterId) &&
+        incoming().keys().hasAll([
+          'userId', 'name', 'secretMode', 'raceId', 'level', 'xp', 'nextXp',
+          'gold', 'sp', 'hp', 'mp', 'pots', 'pClass', 'sClass', 'qIdx', 'qProg',
+          'x', 'y', 'alloc', 'base', 'equippedWeaponId', 'bag', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'name', 'secretMode', 'raceId', 'level', 'xp', 'nextXp',
+          'gold', 'sp', 'hp', 'mp', 'pots', 'pClass', 'sClass', 'qIdx', 'qProg',
+          'x', 'y', 'alloc', 'base', 'equippedWeaponId', 'bag', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+        isValidCharacter(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(characterId) &&
+        isValidCharacter(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'secretMode', 'raceId', 'level', 'xp', 'nextXp',
+          'gold', 'sp', 'hp', 'mp', 'pots', 'pClass', 'sClass', 'qIdx', 'qProg',
+          'x', 'y', 'alloc', 'base', 'equippedWeaponId', 'bag', 'updatedAt'
+        ]);
+    }
+  }
+}

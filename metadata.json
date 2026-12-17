@@ -1,0 +1,6 @@
+{
+  "name": "Aetheria Online",
+  "description": "เอเธอเรีย ออนไลน์ — เกม Action RPG 3D โลก 16 โซนความยาก สุ่ม 24 เผ่าพันธุ์ 72 อาชีพ 15 ค่าสเตตัส พร้อมบันทึกตัวละครบนคลาวด์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
